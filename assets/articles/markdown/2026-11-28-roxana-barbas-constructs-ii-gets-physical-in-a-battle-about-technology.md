@@ -7,7 +7,7 @@ tags:
   - text: roxana barba
     href: www.roxanabarba.com/constructs-ii
 ---
-![](/assets/images/uploads/mx0zyc10-pcc6kp8f.jpeg)
+![Two performers tangle with different forces in Roxana Barbra’s “Constructs II,” a site specific work developed at a  residential construction site. (Photo by Logan Fazio)](/assets/images/uploads/mx0zyc10-pcc6kp8f.jpeg)
 
 In Roxana Barba’s “Constructs II*,*” a blue ramp with a white grid over it is built out on the entryway of a gray building. The grid is bisected by a wall of cinderblocks, and there are two sculptural contraptions made of cement and bent metal tubes in the front right and back left corner of the ramp.
 
@@ -15,7 +15,7 @@ The project, part of Locust Projects Wavemaker’s grants, was a site-specific w
 
 The site is only barely beyond its foundation at the start of its development and now clearly the size of a large house.
 
-![](/assets/images/uploads/mx0zygzm-pkp2swe1.jpeg)
+![Performer Briana Mendenez in Roxana Barbra’s “Constructs II,” a site-specific work. (Photo by Logan Fazio)](/assets/images/uploads/mx0zygzm-pkp2swe1.jpeg)
 
 Two performers (Briana Mendez, Britney Tokumoto) gesticulate from each side of the ramp, invisible to one another from beyond the wall. They walk up, turn over, invert their legs over their heads, stumble and crash against the wall. What may seem incidental to the audience is, in reality, acutely choreographed and physically demanding; they move at a pace that is at an interval between one another without the help of any sight or rhythmic music to cue them.
 
@@ -27,7 +27,7 @@ The battle that human beings have brokered since the dawn of the technological e
 
 Eventually, the performers pick up their respective props. For Mendez, the prop is a set of four straight, metal rods measuring about ten feet long. As she makes her way to the top of the ramp, she fumbles and writhes with the rods around her, clanging and clashing as she drags them up the ramp.
 
-![](/assets/images/uploads/mx0zyj24-1vc0174p.jpeg)
+![Roxana Barba speaks to the audience in front of the stage that’s been created at a construction site. (Photo by Logan Fazio)](/assets/images/uploads/mx0zyj24-1vc0174p.jpeg)
 
 Finally, Mendez arranges them against the wall at the top, until the rods fall onto one another with the performer falling along with them. Meanwhile, Tokumoto has rhythmically bent her body back in a sort of reverse child’s pose where she back tracks from the bottom to the top of the ramp by pushing her knees against the ground. Mendez continues to rise and fall with the stacked metal rods.
 
@@ -37,7 +37,7 @@ Some have gone as far as to immerse themselves in virtual reality worlds, metave
 
 Up and down and up and down, both performers drag their way against gravity until one slip up makes them tumble back down. Tokumoto appears to resign herself to laying down at the midpoint of the stage and giving up, while Mendez resorts to a frenzied madness, where she bangs a metal rod against opposing walls in a repetitive, loud fury.
 
-![](/assets/images/uploads/mx0zyko0-blxazo7o.jpeg)
+![As the performance comes to an end, performer Britney Tokumoto (on the right) looks out to the audience with a prop made of cinderblocks and bent metal lying gracefully on her lap. (Photo by Logan Fazio)](/assets/images/uploads/mx0zyko0-blxazo7o.jpeg)
 
 In what seems to be the conclusion of the fight for physical reality, the performers to both lose themselves, a feeling that many can relate to with the structural push towards Artificial Intelligence in all aspects of life.
 
