@@ -1,6 +1,11 @@
 ---
 title: Roxana Barba's 'Constructs II’ Gets Physical In a Battle about Technology
 date: 2026-11-24
+tags:
+  - text: artburst
+    href: https://www.artburstmiami.com/blog/review-roxana-barba-constructs-ii
+  - text: roxana barba
+    href: www.roxanabarba.com/constructs-ii
 ---
 ![](/assets/images/uploads/mx0zyc10-pcc6kp8f.jpeg)
 
