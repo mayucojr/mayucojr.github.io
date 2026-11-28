@@ -2,6 +2,8 @@
 title: belovedcare
 start-date: 2026-11-14
 end-date: 2026-11-22
+image-left: /assets/images/uploads/mx11e2a2-s44uxbbl.jpeg
+image-middle: /assets/images/uploads/mx11bk0d-ii42zi6o.jpg
 image-right: /assets/images/uploads/mx10n45j-dvusz33e.jpg
 ---
 As the newest board member of Manipura Care Network, I had the privilege to curate an exhibition of work by family caregiving who are in support of MCN's mission. The exhibition coincided with our Care in Community fundraising event for GIVE Miami day. And we made cute zines!
