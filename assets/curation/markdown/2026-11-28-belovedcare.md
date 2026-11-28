@@ -6,7 +6,6 @@ image-right: /assets/images/uploads/mx10n45j-dvusz33e.jpg
 ---
 As the newest board member of Manipura Care Network, I had the privilege to curate an exhibition of work by family caregiving who are in support of MCN's mission. The exhibition coincided with our Care in Community fundraising event for GIVE Miami day. And we made cute zines!
 
-  
 “To care for” someone is active. The phrase implies movement that goes beyond caring about them or even simply loving them. It is a commitment to consistency, to sacrifice, and to showing up for a person who may be at their most vulnerable and challenged. 
 
 
@@ -25,4 +24,3 @@ In my own life, I have spent many days and nights caring for my grandmother as h
 
 Manipura Care Network is now celebrating its fourth year of caring for young family caregivers, people who, at a transformative chapter of their lives, are faced with the need to care for their elders. In an era where pop culture is so committed to individualism and self-optimization, Laundromat Art Space, MCN, and all of the artists and patrons visiting tonight are joining together to uplift a community of children who not only deserve love and praise, but also the opportunity for creative exploration.
 
-  
