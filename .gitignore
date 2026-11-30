@@ -3,6 +3,7 @@
 __pycache__/
 *.pyc
 _site/
+.vscode/
 
 # Built from the markdown files by scripts/build.py (GitHub Actions rebuilds
 # these on every publish, so they are not stored in git).
