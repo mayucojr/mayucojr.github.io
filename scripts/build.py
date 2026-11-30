@@ -47,6 +47,16 @@ CURATION_HTML_DIR = ROOT / "assets" / "curation" / "html"
 CURATION_FILE = ROOT / "curation.html"
 CURATION_LINK_PREFIX = "assets/curation/html"
 
+# About and contact pages (edited in the CMS as single files)
+PAGES_DIR = ROOT / "assets" / "pages"
+ABOUT_MD = PAGES_DIR / "about.md"
+ABOUT_FILE = ROOT / "index.html"
+CONTACT_MD = PAGES_DIR / "contact.md"
+CONTACT_FILE = ROOT / "contact.html"
+
+# Links to these hosts stay in the same tab; everything else opens a new tab.
+SITE_HOSTS = {"mayucojr.com", "www.mayucojr.com", "mayucojr.github.io"}
+
 
 # -------------------------------------------------------
 # Problems with a single entry
@@ -250,6 +260,35 @@ def update_index(index_file: Path, entry_blocks):
         f.write(new_html)
 
 
+def is_external(href: str) -> bool:
+    """True for links to another website (these open in a new tab)."""
+    m = re.match(r"^(?:https?:)?//([^/:?#]+)", (href or "").strip(), re.IGNORECASE)
+    return bool(m) and m.group(1).lower() not in SITE_HOSTS
+
+
+def link_attrs(href: str) -> str:
+    return ' target="_blank" rel="noopener"' if is_external(href) else ""
+
+
+def open_external_in_new_tab(html: str) -> str:
+    """Add target="_blank" to <a> tags that point to another website."""
+    def repl(m):
+        tag = m.group(0)
+        if re.search(r"\btarget=", tag, re.IGNORECASE):
+            return tag
+        href = re.search(r'\bhref="([^"]*)"', tag, re.IGNORECASE)
+        if not href or not is_external(html_lib.unescape(href.group(1))):
+            return tag
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    return re.sub(r"<a\b[^>]*>", repl, html, flags=re.IGNORECASE)
+
+
+def render_markdown(body: str) -> str:
+    html = MARKDOWN_EXT.convert(body)
+    MARKDOWN_EXT.reset()
+    return open_external_in_new_tab(add_image_captions(process_video_embeds(html)))
+
+
 def render_tag_links(tags):
     """Render tags as link list. Supports string tags or {text, href} dict tags."""
     out = []
@@ -258,7 +297,7 @@ def render_tag_links(tags):
             text = str(tag.get("text") or "").strip()
             href = str(tag.get("href") or "").strip() or "#"
             if text:
-                out.append(f'<a href="{html_lib.escape(href)}" target="_blank">{esc(text)}</a>')
+                out.append(f'<a href="{html_lib.escape(href)}"{link_attrs(href)}>{esc(text)}</a>')
         else:
             text = str(tag or "").strip()
             if text:
@@ -311,8 +350,7 @@ def build_writing_html_from_md(md_path: Path):
     date_str = format_date(dt)
     tags = get_tags(meta)
 
-    html_content = add_image_captions(process_video_embeds(MARKDOWN_EXT.convert(body)))
-    MARKDOWN_EXT.reset()
+    html_content = render_markdown(body)
 
     with open(ARTICLE_TEMPLATE_FILE, "r", encoding="utf-8") as temp:
         template = temp.read()
@@ -397,8 +435,7 @@ def build_curation_html_from_md(md_path: Path):
 </div>
 """.strip()
 
-    html_content = images_html + "\n" + add_image_captions(process_video_embeds(MARKDOWN_EXT.convert(body)))
-    MARKDOWN_EXT.reset()
+    html_content = images_html + "\n" + render_markdown(body)
 
     with open(ARTICLE_TEMPLATE_FILE, "r", encoding="utf-8") as temp:
         template = temp.read()
@@ -460,7 +497,7 @@ def build_curation_entry(entry: dict):
     </div>
 
     <div class="curation-text">
-      <a class="curation-title" href="{entry["filename"]}" target="_blank">{entry["title"]}</a>
+      <a class="curation-title" href="{entry["filename"]}">{entry["title"]}</a>
       <div class="meta">
         {tags_html}
       </div>
@@ -484,6 +521,64 @@ def build_curation():
 
 
 # -------------------------------------------------------
+# About + contact pages
+# -------------------------------------------------------
+def build_about():
+    meta, body = read_entry(ABOUT_MD)
+    imgs = [asset_url(meta.get(k)) for k in ("image-left", "image-right")]
+    imgs = [src for src in imgs if src]
+    parts = [render_markdown(body)]
+    if imgs:
+        width = "49.5%" if len(imgs) == 2 else "100%"
+        tags = "\n".join(
+            f'  <img src="{html_lib.escape(src)}" alt="Portrait of Mario Rodriguez" style="width:{width};">'
+            for src in imgs
+        )
+        parts.append(f'<div style="display: flex; justify-content: center; gap: 1%;">\n{tags}\n</div>')
+    update_index(ABOUT_FILE, parts)
+
+
+def obfuscate_email(email: str) -> str:
+    """mayuco.jr@gmail.com -> mayuco.jr [at] gmail [dot] com"""
+    user, _, domain = email.partition("@")
+    return esc(f"{user} [at] {domain.replace('.', ' [dot] ')}")
+
+
+def build_contact():
+    meta, _ = read_entry(CONTACT_MD)
+    lines = []
+    for item in meta.get("contacts") or []:
+        if not isinstance(item, dict):
+            continue
+        text = esc(str(item.get("text") or "").strip())
+        email = str(item.get("email") or "").strip()
+        if email:
+            lines.append(
+                f'{text}\n<a class="contact-link" href="mailto:{html_lib.escape(email)}">'
+                f'{obfuscate_email(email)}</a>'
+            )
+        elif text:
+            lines.append(text)
+    cv = asset_url(meta.get("cv"))
+    if cv:
+        cv_text = esc(str(meta.get("cv-text") or "").strip())
+        cv_link = esc(str(meta.get("cv-link-text") or "curriculum vitae").strip())
+        lines.append(f'{cv_text}\n<a class="contact-link" href="{html_lib.escape(cv)}">{cv_link}</a>.')
+    update_index(CONTACT_FILE, ["<p>\n" + "<br />\n".join(lines) + "\n</p>"])
+
+
+def build_pages():
+    """A problem here leaves the old about/contact page in place instead of stopping the build."""
+    for md_path, builder in ((ABOUT_MD, build_about), (CONTACT_MD, build_contact)):
+        try:
+            builder()
+        except EntryError as e:
+            warn(md_path, str(e))
+        except Exception as e:
+            warn(md_path, f"Unexpected problem ({type(e).__name__}: {e}).")
+
+
+# -------------------------------------------------------
 # Main
 # -------------------------------------------------------
 def main():
@@ -497,6 +592,7 @@ def main():
         print(f"WARNING: image optimizer failed ({type(e).__name__}: {e}); continuing.")
     n_writing = build_writing()
     n_curation = build_curation()
+    build_pages()
     print(f"Build complete: {n_writing} writing entries, {n_curation} curation entries.")
     if SKIPPED:
         print(f"{len(SKIPPED)} entr{'y was' if len(SKIPPED) == 1 else 'ies were'} skipped:")

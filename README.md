@@ -11,6 +11,9 @@ You don't need VSCode, the terminal, or any code.
 3. Choose **Writing** (articles) or **Curation** (exhibitions).
 4. Click to add a new entry, fill in the form, add photos with the picture button, and **Save**.
 
+To change the **About** or **Contact & CV** page, choose it in the menu, edit, and **Save**.
+To update your CV, upload the new PDF in the **CV (PDF)** field.
+
 About a minute after you save, the entry appears on the site. If it doesn't show up after
 five minutes, tell Gabriel.
 
@@ -30,7 +33,10 @@ Pages CMS form  ->  saves a .md file + photos to GitHub (master)
                 ->  the built site is deployed to GitHub Pages
 ```
 
-- `.pages.yml` defines the CMS forms. Fields must match what `scripts/build.py` reads
+- `.pages.yml` defines the CMS forms. The About and Contact & CV pages are single files
+  (`assets/pages/about.md`, `assets/pages/contact.md`) rendered into `index.html` / `contact.html`.
+- Links to other websites get `target="_blank"` automatically; links within the site open in the same tab.
+- CMS field names must match what `scripts/build.py` reads
   (`title`, `date` or `start-date` / `end-date`, `image-left/middle/right`, `tags`).
 - `.github/workflows/deploy.yml` builds and deploys on every push to `master`.
 - `scripts/build.py` turns the markdown into pages. A broken entry is skipped with a plain-English
@@ -39,7 +45,7 @@ Pages CMS form  ->  saves a .md file + photos to GitHub (master)
 - `scripts/optimize_images.py` runs first: converts `.heic` to `.jpg`, shrinks big photos, and
   updates links.
 - The generated pages (`assets/articles/html/`, `assets/curation/html/`) are not stored in git.
-  The list sections of `writing.html` and `curation.html` between the `AUTO:START` / `AUTO:END`
+  The sections of `index.html`, `contact.html`, `writing.html` and `curation.html` between the `AUTO:START` / `AUTO:END`
   markers are also regenerated on every deploy.
 
 ### Building locally
@@ -56,7 +62,7 @@ source .venv/bin/activate
 python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1   # open http://127.0.0.1:8000
 ```
-Local builds rewrite the AUTO sections of `writing.html` / `curation.html`; you don't need to commit those changes.
+Local builds rewrite the AUTO sections of these pages; you don't need to commit those changes.
 
 ### Entry file format
 

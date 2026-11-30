@@ -51,6 +51,7 @@ def _reference_files():
     files = []
     files += (ROOT / "assets" / "articles" / "markdown").glob("*.md")
     files += (ROOT / "assets" / "curation" / "markdown").glob("*.md")
+    files += (ROOT / "assets" / "pages").glob("*.md")
     files += ROOT.glob("*.html")
     files += (ROOT / "assets" / "templates").glob("*.html")
     return files

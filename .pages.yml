@@ -3,12 +3,78 @@
 # The entries it saves are the same markdown files scripts/build.py reads.
 
 media:
-  input: assets/images/uploads      # where uploaded photos are saved in the repo
-  output: /assets/images/uploads    # the web address written into the entry
-  rename: random                    # unique names, so a new "image1.jpg" can't replace an old one
-  extensions: [jpg, jpeg, png, webp, gif, heic]
+  # The first library is the default for every photo field.
+  - name: images
+    label: Photos
+    input: assets/images/uploads      # where uploaded photos are saved in the repo
+    output: /assets/images/uploads    # the web address written into the entry
+    rename: random                    # unique names, so a new "image1.jpg" can't replace an old one
+    extensions: [jpg, jpeg, png, webp, gif, heic]
+  - name: documents
+    label: Documents
+    input: assets/documents
+    output: /assets/documents
+    rename: random
+    extensions: [pdf]
 
 content:
+  # ------------------------------------------------------------------ About
+  - name: about
+    label: About
+    type: file
+    path: assets/pages/about.md
+    format: yaml-frontmatter
+    fields:
+      - name: body
+        label: About text
+        description: "Bold a name with the B button; select words and use the link button to link a website."
+        type: rich-text
+        options:
+          media: false
+      - name: image-left
+        label: Photo (left)
+        type: image
+        options:
+          media: images
+      - name: image-right
+        label: Photo (right)
+        type: image
+        options:
+          media: images
+
+  # -------------------------------------------------------- Contact and CV
+  - name: contact
+    label: Contact & CV
+    type: file
+    path: assets/pages/contact.md
+    format: yaml-frontmatter
+    fields:
+      - name: contacts
+        label: Contact lines
+        description: "Each line shows a sentence followed by an email address."
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Sentence
+            type: string
+          - name: email
+            label: Email address
+            type: string
+      - name: cv-text
+        label: Sentence before the CV link
+        type: string
+      - name: cv-link-text
+        label: CV link text
+        type: string
+      - name: cv
+        label: CV (PDF)
+        description: "Upload the new PDF here to replace the CV on the site."
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+
   # ---------------------------------------------------------------- Writing
   - name: articles
     label: Writing
