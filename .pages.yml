@@ -84,8 +84,10 @@ content:
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
       primary: title
-      sort: date
-      order: desc
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Title
@@ -123,8 +125,10 @@ content:
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
       primary: title
-      sort: start-date
-      order: desc
+      sort: [start-date, title]
+      default:
+        sort: start-date
+        order: desc
     fields:
       - name: title
         label: Exhibition title
